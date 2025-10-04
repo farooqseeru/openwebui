@@ -1,0 +1,262 @@
+/* MoHRE UAE Theme Customization */
+
+:root {
+  /* MoHRE Primary Colors */
+  --mohre-navy: #003366;
+  --mohre-blue: #0066CC;
+  --mohre-light-blue: #4A90E2;
+  --mohre-gold: #C5A572;
+  --mohre-dark-gold: #B8860B;
+  
+  /* Light theme colors */
+  --mohre-bg-light: #FFFFFF;
+  --mohre-bg-secondary-light: #F8F9FA;
+  --mohre-text-light: #212529;
+  --mohre-border-light: #E0E0E0;
+}
+
+/* MoHRE Header Banner Styling */
+.border-mohre-gold {
+  border-color: var(--mohre-gold) !important;
+}
+
+.bg-mohre-navy {
+  background-color: var(--mohre-navy) !important;
+}
+
+.text-mohre-navy {
+  color: var(--mohre-navy) !important;
+}
+
+.text-mohre-lightBlue {
+  color: var(--mohre-light-blue) !important;
+}
+
+.text-mohre-gold {
+  color: var(--mohre-gold) !important;
+}
+
+/* Override primary button colors */
+.bg-black,
+button.bg-black,
+a.bg-black {
+  background-color: var(--mohre-navy) !important;
+}
+
+.hover\:bg-gray-900:hover,
+button:hover {
+  background-color: var(--mohre-gold) !important;
+}
+
+/* Primary action buttons */
+.bg-emerald-600,
+.bg-green-600 {
+  background-color: var(--mohre-gold) !important;
+}
+
+.hover\:bg-emerald-700:hover,
+.hover\:bg-green-700:hover {
+  background-color: var(--mohre-dark-gold) !important;
+}
+
+/* Links and interactive elements */
+a:not(.bg-black):not(.bg-emerald-600) {
+  color: var(--mohre-gold);
+}
+
+a:hover {
+  color: var(--mohre-dark-gold);
+}
+
+/* Sidebar customization */
+#sidebar {
+  border-right: 1px solid var(--mohre-border-light);
+}
+
+.sidebar {
+  background: linear-gradient(to bottom, #FFFFFF 0%, #F8F9FA 100%);
+}
+
+/* Navigation active states */
+.bg-gray-900,
+.dark .bg-gray-900 {
+  background-color: var(--mohre-navy) !important;
+}
+
+/* Input focus states - subtle styling */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--mohre-border-light) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(0, 51, 102, 0.1) !important;
+}
+
+/* Header/Title styling */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--mohre-navy);
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: var(--mohre-light-blue);
+}
+
+/* Sign in page customization */
+.text-gray-850,
+.font-medium.text-gray-850 {
+  color: var(--mohre-navy) !important;
+}
+
+/* Button with MoHRE styling */
+button.rounded-lg,
+button.rounded-xl {
+  transition: all 0.3s ease;
+}
+
+button.rounded-lg:hover,
+button.rounded-xl:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 51, 102, 0.15);
+}
+
+/* Chat input area */
+#chat-input {
+  border: 1px solid var(--mohre-border-light);
+}
+
+#chat-input:focus-within {
+  border-color: var(--mohre-border-light);
+  box-shadow: none;
+}
+
+/* Accent elements with gold */
+.text-emerald-600,
+.text-green-600 {
+  color: var(--mohre-dark-gold) !important;
+}
+
+/* Model selector and dropdowns */
+select {
+  border: 1px solid var(--mohre-border-light);
+}
+
+select:focus {
+  border-color: var(--mohre-gold);
+}
+
+/* Cards and containers */
+.bg-white.dark\:bg-gray-800,
+.bg-gray-50.dark\:bg-gray-900 {
+  border: 1px solid var(--mohre-border-light);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(197, 165, 114, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(197, 165, 114, 0.5);
+}
+
+/* Professional shadow for elevated elements */
+.shadow-lg {
+  box-shadow: 0 10px 25px rgba(0, 51, 102, 0.1);
+}
+
+/* Logo container styling */
+img[alt="logo"],
+.sidebar-new-chat-icon {
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+img[alt="logo"]:hover,
+.sidebar-new-chat-icon:hover {
+  border-color: var(--mohre-gold);
+}
+
+/* Sign in button */
+button[type="submit"] {
+  background: linear-gradient(135deg, var(--mohre-navy) 0%, var(--mohre-gold) 100%);
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--mohre-gold) 0%, var(--mohre-dark-gold) 100%);
+}
+
+/* Dark mode adjustments */
+.dark {
+  --mohre-bg-dark: #1A1A1A;
+  --mohre-bg-secondary-dark: #2D2D2D;
+  --mohre-text-dark: #E0E0E0;
+}
+
+.dark body {
+  background-color: var(--mohre-bg-dark);
+  color: var(--mohre-text-dark);
+}
+
+.dark .bg-gray-950 {
+  background-color: var(--mohre-bg-dark) !important;
+}
+
+.dark .bg-gray-900 {
+  background-color: var(--mohre-bg-secondary-dark) !important;
+}
+
+/* Tooltip styling */
+.tippy-box[data-theme~='dark'] {
+  background-color: var(--mohre-navy);
+  border: 1px solid var(--mohre-gold);
+}
+
+/* Professional badge/tag styling */
+.badge,
+.tag {
+  background-color: rgba(197, 165, 114, 0.1);
+  color: var(--mohre-navy);
+  border: 1px solid var(--mohre-gold);
+}
+
+/* Success states with gold accent */
+.bg-green-500,
+.text-green-500 {
+  background-color: var(--mohre-gold) !important;
+  color: var(--mohre-dark-gold) !important;
+}
+
+/* Add subtle animation to interactive elements */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Professional loading spinner */
+.spinner {
+  border-color: var(--mohre-gold);
+  border-top-color: var(--mohre-dark-gold);
+}
+
+/* MoHRE Header specific styles */
+nav .border-mohre-gold {
+  box-shadow: 0 2px 8px rgba(0, 51, 102, 0.08);
+}

@@ -224,17 +224,25 @@
 				{:else}
 					<div class="my-auto flex flex-col justify-center items-center">
 						<div class=" sm:max-w-md my-auto pb-10 w-full dark:text-gray-100">
-							{#if $config?.metadata?.auth_logo_position === 'center'}
-								<div class="flex justify-center mb-6">
-									<img
-										id="logo"
-										crossorigin="anonymous"
-										src="{WEBUI_BASE_URL}/static/favicon.png"
-										class="size-24 rounded-full"
-										alt=""
-									/>
+							<!-- MoHRE Branding Header -->
+							<div class="flex flex-col items-center mb-8">
+								<img
+									src="{WEBUI_BASE_URL}/static/logo.png"
+									alt="MoHRE Logo"
+									class="h-28 w-auto object-contain mb-4"
+									draggable="false"
+								/>
+								<div class="text-center">
+									<div class="text-mohre-navy dark:text-mohre-lightBlue font-bold text-base uppercase tracking-wider">
+										MINISTRY OF HUMAN RESOURCES & EMIRATISATION
+									</div>
+									<div class="text-mohre-gold text-sm font-semibold mt-1" dir="rtl">
+										وزارة الموارد البشرية والتوطين
+									</div>
 								</div>
-							{/if}
+								<div class="w-16 h-1 bg-mohre-gold mt-4 rounded-full"></div>
+							</div>
+							
 							<form
 								class=" flex flex-col justify-center"
 								on:submit={(e) => {
@@ -359,14 +367,14 @@
 									{#if $config?.features.enable_login_form || $config?.features.enable_ldap || form}
 										{#if mode === 'ldap'}
 											<button
-												class="bg-gray-700/5 hover:bg-gray-700/10 dark:bg-gray-100/5 dark:hover:bg-gray-100/10 dark:text-gray-300 dark:hover:text-white transition w-full rounded-full font-medium text-sm py-2.5"
+												class="bg-mohre-navy hover:bg-mohre-blue text-white transition w-full rounded-full font-medium text-sm py-3"
 												type="submit"
 											>
 												{$i18n.t('Authenticate')}
 											</button>
 										{:else}
 											<button
-												class="bg-gray-700/5 hover:bg-gray-700/10 dark:bg-gray-100/5 dark:hover:bg-gray-100/10 dark:text-gray-300 dark:hover:text-white transition w-full rounded-full font-medium text-sm py-2.5"
+												class="bg-mohre-navy hover:bg-mohre-blue text-white transition w-full rounded-full font-medium text-sm py-3"
 												type="submit"
 											>
 												{mode === 'signin'
@@ -383,7 +391,7 @@
 														: $i18n.t('Already have an account?')}
 
 													<button
-														class=" font-medium underline"
+														class=" font-medium underline text-mohre-blue dark:text-mohre-lightBlue hover:text-mohre-navy dark:hover:text-mohre-blue transition"
 														type="button"
 														on:click={() => {
 															if (mode === 'signin') {

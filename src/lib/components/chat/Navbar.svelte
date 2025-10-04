@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import { toast } from 'svelte-sonner';
+	import { WEBUI_BASE_URL } from '$lib/constants';
 
 	import {
 		WEBUI_NAME,
@@ -70,8 +71,56 @@
 	aria-label="New Chat"
 />
 
-<nav class="sticky top-0 z-30 w-full py-1 -mb-8 flex flex-col items-center drag-region">
-	<div class="flex items-center w-full pl-1.5 pr-1">
+<nav class="sticky top-0 z-30 w-full flex flex-col items-center drag-region">
+	<!-- MoHRE Header Banner -->
+	<div class="w-full bg-white dark:bg-gray-900 border-b-3 border-mohre-gold py-4 px-4 md:px-8 shadow-sm">
+		<div class="w-full flex items-center justify-between gap-4">
+			<div class="flex items-center gap-4 md:gap-8 flex-1 min-w-0">
+				<img
+					src="{WEBUI_BASE_URL}/static/logo.png"
+					alt="MoHRE Logo"
+					class="h-16 md:h-20 lg:h-24 w-auto object-contain flex-shrink-0"
+					draggable="false"
+				/>
+				<div class="border-l-2 border-mohre-gold pl-4 md:pl-8 flex flex-col min-w-0">
+					<div class="text-mohre-navy dark:text-mohre-lightBlue font-bold text-sm md:text-base lg:text-lg uppercase tracking-wider">
+						MINISTRY OF HUMAN RESOURCES & EMIRATISATION
+					</div>
+					<div class="text-mohre-gold text-xs md:text-sm lg:text-base font-semibold mt-1" dir="rtl">
+						وزارة الموارد البشرية والتوطين
+					</div>
+				</div>
+			</div>
+			
+			{#if $user !== undefined && $user !== null}
+				<div class="flex-shrink-0">
+					<UserMenu
+						className="max-w-[240px]"
+						role={$user?.role}
+						help={true}
+						on:show={(e) => {
+							if (e.detail === 'archived-chat') {
+								showArchivedChats.set(true);
+							}
+						}}
+					>
+						<div class="select-none flex rounded-xl p-2 hover:bg-gray-50 dark:hover:bg-gray-850 transition">
+							<div class=" self-center">
+								<img
+									src={$user?.profile_image_url}
+									class="size-10 md:size-12 object-cover rounded-full border-3 border-mohre-gold shadow-sm"
+									alt="User profile"
+									draggable="false"
+								/>
+							</div>
+						</div>
+					</UserMenu>
+				</div>
+			{/if}
+		</div>
+	</div>
+
+	<div class="flex items-center w-full pl-1.5 pr-1 py-1">
 		<div
 			class=" bg-linear-to-b via-40% to-97% from-white via-white to-transparent dark:from-gray-900 dark:via-gray-900 dark:to-transparent pointer-events-none absolute inset-0 -bottom-7 z-[-1]"
 		></div>
@@ -107,7 +156,7 @@
 					{/if}
 				</div>
 
-				<div class="self-start flex flex-none items-center text-gray-600 dark:text-gray-400">
+				<div class="self-start flex flex-none items-center text-gray-600 dark:text-gray-400 gap-1">
 					<!-- <div class="md:hidden flex self-center w-[1px] h-5 mx-2 bg-gray-300 dark:bg-stone-700" /> -->
 
 					{#if $user?.role === 'user' ? ($user?.permissions?.chat?.temporary ?? true) && !($user?.permissions?.chat?.temporary_enforced ?? false) : true}
@@ -215,33 +264,6 @@
 								</div>
 							</button>
 						</Tooltip>
-					{/if}
-
-					{#if $user !== undefined && $user !== null}
-						<UserMenu
-							className="max-w-[240px]"
-							role={$user?.role}
-							help={true}
-							on:show={(e) => {
-								if (e.detail === 'archived-chat') {
-									showArchivedChats.set(true);
-								}
-							}}
-						>
-							<div
-								class="select-none flex rounded-xl p-1.5 w-full hover:bg-gray-50 dark:hover:bg-gray-850 transition"
-							>
-								<div class=" self-center">
-									<span class="sr-only">{$i18n.t('User menu')}</span>
-									<img
-										src={$user?.profile_image_url}
-										class="size-6 object-cover rounded-full"
-										alt=""
-										draggable="false"
-									/>
-								</div>
-							</div>
-						</UserMenu>
 					{/if}
 				</div>
 			</div>
