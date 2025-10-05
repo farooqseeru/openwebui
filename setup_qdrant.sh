@@ -95,7 +95,7 @@ if [ -f "backend/dev.sh" ]; then
         echo "" >> backend/dev.sh
         echo "# Qdrant Vector Database Configuration" >> backend/dev.sh
         echo 'export VECTOR_DB="qdrant"' >> backend/dev.sh
-        echo 'export QDRANT_URL="http://localhost:6333"' >> backend/dev.sh
+        echo 'export QDRANT_URI="http://localhost:6333"' >> backend/dev.sh
         echo -e "${GREEN}✅ Configuration added to backend/dev.sh${NC}"
     fi
 fi
@@ -114,7 +114,7 @@ echo "  • Data Directory: $(pwd)/qdrant_data"
 echo ""
 echo "🔧 Configuration:"
 echo "  VECTOR_DB=qdrant"
-echo "  QDRANT_URL=http://localhost:6333"
+echo "  QDRANT_URI=http://localhost:6333"
 echo ""
 echo "📝 Next Steps:"
 echo "  1. Restart your backend:"
